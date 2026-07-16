@@ -12,10 +12,10 @@
 <!-- Open Graph - 微信分享卡片 -->
 <meta property="og:title" content="2026三伏天祛湿养生全攻略">
 <meta property="og:description" content="40天加长版三伏 · 6款祛湿茶饮 · 饮食指南 — 照德堂出品">
-<meta property="og:image" content="https://sanfu-yangsheng.vercel.app/og-share.png">
+<meta property="og:image" content="https://zhaodetang.eu.cc/og-share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:url" content="https://sanfu-yangsheng.vercel.app">
+<meta property="og:url" content="https://zhaodetang.eu.cc">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="照德堂">
 <meta name="description" content="2026三伏天祛湿养生全攻略 — 40天加长版三伏，6款药食同源茶饮方案+饮食指南，借天力排寒湿。照德堂出品。">
@@ -1019,7 +1019,7 @@ body {
 <div class="share-overlay" id="shareOverlay" onclick="closeShareOverlay(event)">
   <div class="share-card-wrap" id="shareCardWrap" onclick="event.stopPropagation()">
     <canvas id="shareCanvas" width="600" height="1150" style="display:none"></canvas>
-    <a href="https://sanfu-yangsheng.vercel.app" target="_blank" rel="noopener" id="shareLinkWrap" style="display:block;position:relative">
+    <a href="https://zhaodetang.eu.cc" target="_blank" rel="noopener" id="shareLinkWrap" style="display:block;position:relative">
       <img id="shareResultImg" alt="长按保存分享图，点击打开完整攻略" style="display:block;width:100%;cursor:pointer">
       <span class="click-hint">👆 点击打开完整攻略</span>
     </a>
@@ -1036,7 +1036,7 @@ body {
 <!-- ===== FOOTER ===== -->
 <footer class="footer">
   <div class="footer-qr">
-    <img src="zdt-qrcode.png" alt="照德堂微信服务号" class="footer-qr-img">
+    <img src="generate-qr.png" alt="照德堂" class="footer-qr-img">
     <p class="footer-qr-text">📱 长按识别 · 关注照德堂服务号</p>
   </div>
   <p>🪷 照德堂 · 三伏养生指南 2026</p>
@@ -1173,7 +1173,7 @@ function closeShareOverlay(e) {
 }
 
 function copyShareLink() {
-  var txt = '2026三伏天祛湿养生全攻略！6款茶饮配方+饮食指南，照着做轻松过夏天 👉 https://sanfu-yangsheng.vercel.app 🌿';
+  var txt = '2026三伏天祛湿养生全攻略！6款茶饮配方+饮食指南，照着做轻松过夏天 👉 https://zhaodetang.eu.cc 🌿';
   if (navigator.share) {
     navigator.share({ title: '三伏天祛湿养生攻略', text: txt });
   } else {
@@ -1355,7 +1355,7 @@ function generateShareCard() {
 
   try {
     var qrcode = new QRCode(qrContainer, {
-      text: 'https://sanfu-yangsheng.vercel.app',
+      text: 'https://zhaodetang.eu.cc',
       width: qrSize,
       height: qrSize,
       colorDark: '#1a3a2a',
@@ -1373,7 +1373,7 @@ function generateShareCard() {
   ctx.fillStyle = '#8a7a6a';
   ctx.font = '14px sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText('sanfu-yangsheng.vercel.app', 300, qrY + qrSize + 22);
+  ctx.fillText('zhaodetang.eu.cc', 300, qrY + qrSize + 22);
 
   // Footer
   ctx.fillStyle = '#a09080';
