@@ -2,7 +2,13 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<!-- WeChat / X5 browser compatibility -->
+<meta name="x5-orientation" content="portrait">
+<meta name="x5-fullscreen" content="false">
+<meta name="x5-video-player-type" content="h5">
+<meta name="x5-video-player-fullscreen" content="true">
+<meta name="wechat-article" content="1">
 <title>2026三伏天·祛湿养生全攻略 | 照德堂</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
@@ -853,29 +859,41 @@ body {
 
 <script>
 (function initAudio() {
-  const audio = document.getElementById('bgMusic');
-  const toggle = document.getElementById('audioToggle');
-  const label = document.getElementById('audioLabel');
-  const dot = document.getElementById('statusDot');
-  const text = document.getElementById('audioText');
+  var audio = document.getElementById('bgMusic');
+  var toggle = document.getElementById('audioToggle');
+  var label = document.getElementById('audioLabel');
+  var dot = document.getElementById('statusDot');
+  var text = document.getElementById('audioText');
 
-  // Show label on first user interaction
-  let labelTimeout;
+  var labelTimeout;
+  var played = false;   // 是否已播放过
+  var isWechat = navigator.userAgent.toLowerCase().indexOf('micromessenger') !== -1;
+  var isIOS = /(iPhone|iPad|iPod)/i.test(navigator.userAgent);
+
   function showLabel(msg, playing) {
     label.classList.add('show');
     text.textContent = msg;
-    if (playing) { label.classList.remove('paused'); dot.style.animation = ''; }
+    if (playing) { label.classList.remove('paused'); }
     else { label.classList.add('paused'); }
     clearTimeout(labelTimeout);
-    labelTimeout = setTimeout(() => label.classList.remove('show'), 3000);
+    labelTimeout = setTimeout(function() { label.classList.remove('show'); }, 3000);
+  }
+
+  function doPlay() {
+    if (played) return;
+    played = true;
+    audio.play().then(function() {
+      toggle.classList.add('playing');
+      showLabel('🎶 古筝 · 渔舟唱晚', true);
+    }).catch(function() {});
   }
 
   window.toggleAudio = function() {
     if (audio.paused) {
-      audio.play().then(() => {
+      audio.play().then(function() {
         toggle.classList.add('playing');
         showLabel('🎶 古筝 · 渔舟唱晚', true);
-      }).catch(e => {
+      }).catch(function() {
         showLabel('⚠️ 点击页面任意处播放音乐', false);
       });
     } else {
@@ -885,22 +903,42 @@ body {
     }
   };
 
-  // First interaction: start playing (browser autoplay policy)
-  const firstInteraction = function() {
-    audio.play().then(() => {
-      toggle.classList.add('playing');
-      showLabel('🎶 古筝 · 渔舟唱晚', true);
-    }).catch(() => {});
-    document.removeEventListener('click', firstInteraction);
-    document.removeEventListener('touchstart', firstInteraction);
-    document.removeEventListener('scroll', firstInteraction);
-  };
-  document.addEventListener('click', firstInteraction);
-  document.addEventListener('touchstart', firstInteraction);
-  document.addEventListener('scroll', firstInteraction);
+  /* ========== 微信环境专用方案 ========== */
+  // 方案A: WeixinJSBridge 已就绪（直接调用）
+  if (window.WeixinJSBridge) {
+    if (isIOS) {
+      // iOS微信：必须 invoke getNetworkType 才能激活音频
+      WeixinJSBridge.invoke('getNetworkType', {}, function() { doPlay(); });
+    } else {
+      doPlay();
+    }
+  }
+  // 方案B: 等待 WeixinJSBridgeReady 事件（微信标准方案，兼容所有版本）
+  document.addEventListener('WeixinJSBridgeReady', function() {
+    if (isIOS) {
+      WeixinJSBridge.invoke('getNetworkType', {}, function() { doPlay(); });
+    } else {
+      doPlay();
+    }
+  }, false);
 
-  // Hover on button shows label
-  toggle.addEventListener('mouseenter', () => {
+  // 方案C: iOS微信中 wx.ready 也是备选方案
+  if (typeof wx !== 'undefined' && wx.ready) {
+    wx.ready(function() { doPlay(); });
+  }
+
+  /* ========== 非微信环境 / 兜底方案 ========== */
+  // 用户首次触屏/点击触发
+  var firstTouch = function() {
+    doPlay();
+    document.removeEventListener('touchstart', firstTouch);
+    document.removeEventListener('click', firstTouch);
+  };
+  document.addEventListener('touchstart', firstTouch, { once: true, passive: true });
+  document.addEventListener('click', firstTouch, { once: true });
+
+  // Hover 显示曲名标签
+  toggle.addEventListener('mouseenter', function() {
     label.classList.add('show');
     if (!audio.paused) {
       text.textContent = '🎶 古筝 · 渔舟唱晚';
@@ -910,15 +948,17 @@ body {
       label.classList.add('paused');
     }
   });
-  toggle.addEventListener('mouseleave', () => {
+  toggle.addEventListener('mouseleave', function() {
     clearTimeout(labelTimeout);
-    labelTimeout = setTimeout(() => label.classList.remove('show'), 800);
+    labelTimeout = setTimeout(function() { label.classList.remove('show'); }, 800);
   });
 
-  // Loop end notification
-  audio.addEventListener('ended', () => {
+  // 循环播放提示
+  audio.addEventListener('ended', function() {
     showLabel('🔄 重新播放中', true);
   });
+
+  console.log('🎵 音频初始化完成 | 微信:' + isWechat + ' iOS:' + isIOS);
 })();
 </script>
 
