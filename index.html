@@ -692,11 +692,27 @@ body {
   background:#0f2a1e;
   color:rgba(232,221,208,0.4);
   text-align:center;
-  padding:40px 24px;
+  padding:40px 24px 32px;
   font-size:0.8rem;
   letter-spacing:1px;
 }
 .footer strong { color:rgba(232,221,208,0.6); }
+.footer-qr { margin-bottom:24px; }
+.footer-qr-img {
+  max-width:280px;
+  width:100%;
+  height:auto;
+  border-radius:12px;
+  box-shadow:0 4px 24px rgba(0,0,0,0.2);
+  display:block;
+  margin:0 auto;
+}
+.footer-qr-text {
+  margin-top:10px;
+  color:rgba(234,206,159,0.6);
+  font-size:0.85rem;
+  letter-spacing:1px;
+}
 
 /* ===== RESPONSIVE ===== */
 @media (max-width:640px) {
@@ -1019,6 +1035,10 @@ body {
 
 <!-- ===== FOOTER ===== -->
 <footer class="footer">
+  <div class="footer-qr">
+    <img src="zdt-qrcode.png" alt="照德堂微信服务号" class="footer-qr-img">
+    <p class="footer-qr-text">📱 长按识别 · 关注照德堂服务号</p>
+  </div>
   <p>🪷 照德堂 · 三伏养生指南 2026</p>
   <p style="margin-top:8px;">天时地利人和 · 顺时养生 · 借天力补人力</p>
 </footer>
