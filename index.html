@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026三伏天·祛湿养生全攻略 | 照德堂</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  font-family:'Noto Sans SC', sans-serif;
+  background:#f5f0e8;
+  color:#2c2416;
+  line-height:1.7;
+  overflow-x:hidden;
+}
+
+/* ===== HERO ===== */
+.hero {
+  position:relative;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  background:linear-gradient(135deg, #0f3d2e 0%, #1a6b4a 30%, #2d8a5e 55%, #4a7c5e 80%, #2d4a38 100%);
+  overflow:hidden;
+}
+.hero::before {
+  content:'';
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(ellipse 80% 50% at 20% 30%, rgba(255,215,140,0.12) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 40% at 80% 70%, rgba(200,230,210,0.10) 0%, transparent 70%),
+    radial-gradient(ellipse 100% 60% at 50% 0%, rgba(100,200,150,0.08) 0%, transparent 60%);
+  pointer-events:none;
+}
+.hero-bg-pattern {
+  position:absolute;
+  inset:0;
+  opacity:0.04;
+  background-image:url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Cpath d='M50 10c0-5.523 4.477-10 10-10s10 4.477 10 10-4.477 10-10 10-10-4.477-10-10zM10 50c0-5.523 4.477-10 10-10s10 4.477 10 10-4.477 10-10 10-10-4.477-10-10z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  background-size:200px 200px;
+}
+.hero-floating {
+  position:absolute;
+  border-radius:50%;
+  opacity:0.06;
+  background:radial-gradient(circle, #ffffff 0%, transparent 70%);
+  pointer-events:none;
+}
+.hero-floating:nth-child(2) { width:400px; height:400px; top:-80px; right:-100px; animation:floatDrift 20s ease-in-out infinite; }
+.hero-floating:nth-child(3) { width:300px; height:300px; bottom:-60px; left:-80px; animation:floatDrift 25s ease-in-out infinite reverse; }
+.hero-floating:nth-child(4) { width:200px; height:200px; top:40%; left:60%; animation:floatDrift 18s ease-in-out infinite 5s; }
+
+@keyframes floatDrift {
+  0%,100% { transform:translate(0,0) scale(1); }
+  33% { transform:translate(30px,-20px) scale(1.05); }
+  66% { transform:translate(-20px,15px) scale(0.95); }
+}
+
+.hero-content {
+  position:relative;
+  z-index:2;
+  max-width:800px;
+  padding:0 24px;
+}
+.hero-badge {
+  display:inline-block;
+  padding:8px 24px;
+  border:1px solid rgba(255,215,140,0.35);
+  border-radius:50px;
+  color:#eace9f;
+  font-size:13px;
+  letter-spacing:4px;
+  text-transform:uppercase;
+  margin-bottom:32px;
+  backdrop-filter:blur(8px);
+  background:rgba(255,215,140,0.06);
+}
+.hero h1 {
+  font-family:'Noto Serif SC', serif;
+  font-size:clamp(2.4rem, 6vw, 4.2rem);
+  font-weight:900;
+  color:#f5f0e0;
+  line-height:1.2;
+  margin-bottom:8px;
+  letter-spacing:2px;
+}
+.hero h1 em {
+  font-style:normal;
+  background:linear-gradient(135deg, #f5d37e, #e8b84a);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.hero-sub {
+  font-size:clamp(1rem, 2vw, 1.2rem);
+  color:rgba(245,240,224,0.7);
+  margin-top:16px;
+  letter-spacing:6px;
+}
+.hero-desc {
+  margin-top:28px;
+  font-size:clamp(0.95rem, 1.5vw, 1.1rem);
+  color:rgba(245,240,224,0.6);
+  max-width:600px;
+  margin-left:auto;
+  margin-right:auto;
+  line-height:1.8;
+}
+.hero-scroll {
+  margin-top:48px;
+  display:inline-block;
+  width:36px;
+  height:36px;
+  border:2px solid rgba(245,240,224,0.25);
+  border-top:none;
+  border-left:none;
+  transform:rotate(45deg);
+  animation:scrollBounce 2s ease-in-out infinite;
+  cursor:pointer;
+}
+@keyframes scrollBounce {
+  0%,100% { transform:rotate(45deg) translate(0,0); opacity:0.4; }
+  50% { transform:rotate(45deg) translate(6px,6px); opacity:1; }
+}
+
+/* ===== SECTION COMMON ===== */
+.section {
+  padding:80px 24px 100px;
+  max-width:1200px;
+  margin:0 auto;
+}
+.section-header {
+  text-align:center;
+  margin-bottom:56px;
+}
+.section-tag {
+  display:inline-block;
+  padding:6px 18px;
+  border-radius:50px;
+  font-size:12px;
+  letter-spacing:3px;
+  font-weight:500;
+  margin-bottom:16px;
+}
+.section-tag.green { background:rgba(26,107,74,0.08); color:#1a6b4a; border:1px solid rgba(26,107,74,0.15); }
+.section-tag.gold { background:rgba(200,160,80,0.10); color:#8a6d2b; border:1px solid rgba(200,160,80,0.15); }
+.section-tag.teal { background:rgba(45,138,94,0.08); color:#1a6b4a; border:1px solid rgba(45,138,94,0.15); }
+.section h2 {
+  font-family:'Noto Serif SC', serif;
+  font-size:clamp(1.8rem, 3.5vw, 2.6rem);
+  font-weight:700;
+  color:#1a3a2a;
+  line-height:1.3;
+}
+.section h2:after {
+  content:'';
+  display:block;
+  width:50px;
+  height:3px;
+  background:linear-gradient(90deg, #2d8a5e, #8a6d2b);
+  margin:18px auto 0;
+  border-radius:3px;
+}
+.section-sub {
+  color:#6b5d4a;
+  font-size:1rem;
+  margin-top:12px;
+  max-width:600px;
+  margin-left:auto;
+  margin-right:auto;
+}
+
+/* ===== CALENDAR ===== */
+.calendar-section {
+  background:linear-gradient(180deg, #f5f0e8 0%, #f0e8d8 100%);
+}
+.calendar-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+  gap:20px;
+  max-width:1100px;
+  margin:0 auto;
+}
+.calendar-card {
+  background:rgba(255,255,255,0.7);
+  backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,0.5);
+  border-radius:20px;
+  padding:28px 24px;
+  transition:transform 0.3s ease, box-shadow 0.3s ease;
+  position:relative;
+  overflow:hidden;
+}
+.calendar-card:hover { transform:translateY(-4px); box-shadow:0 16px 48px rgba(0,0,0,0.06); }
+.calendar-card::before {
+  content:'';
+  position:absolute;
+  top:0;
+  left:0;
+  right:0;
+  height:4px;
+  border-radius:20px 20px 0 0;
+}
+.calendar-card:nth-child(1)::before { background:linear-gradient(90deg, #4a9e6e, #2d8a5e); }
+.calendar-card:nth-child(2)::before { background:linear-gradient(90deg, #e8b84a, #d4943a); }
+.calendar-card:nth-child(3)::before { background:linear-gradient(90deg, #7a5a3a, #5a3a2a); }
+.calendar-card .phase {
+  font-family:'Noto Serif SC', serif;
+  font-size:1.5rem;
+  font-weight:700;
+  color:#1a3a2a;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.calendar-card .phase .icon { font-size:1.8rem; }
+.calendar-card .date {
+  color:#8a7a6a;
+  font-size:0.9rem;
+  margin-top:4px;
+  letter-spacing:1px;
+}
+.calendar-card .keyword {
+  display:inline-block;
+  margin-top:12px;
+  padding:4px 14px;
+  border-radius:50px;
+  font-size:0.8rem;
+  font-weight:500;
+}
+.calendar-card:nth-child(1) .keyword { background:rgba(45,138,94,0.12); color:#1a6b4a; }
+.calendar-card:nth-child(2) .keyword { background:rgba(232,184,74,0.15); color:#8a6d2b; }
+.calendar-card:nth-child(3) .keyword { background:rgba(122,90,58,0.12); color:#5a3a2a; }
+.calendar-card p {
+  margin-top:12px;
+  font-size:0.9rem;
+  color:#5a4a3a;
+  line-height:1.7;
+}
+
+/* ===== TEA SECTION ===== */
+.tea-section {
+  background:linear-gradient(180deg, #f0e8d8 0%, #e8e0d0 50%, #f0e8d8 100%);
+  position:relative;
+}
+.tea-section::before {
+  content:'☕';
+  position:absolute;
+  top:30px;
+  right:30px;
+  font-size:80px;
+  opacity:0.04;
+  pointer-events:none;
+}
+.tea-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(340px, 1fr));
+  gap:28px;
+  margin-top:10px;
+}
+.tea-card {
+  background:rgba(255,255,255,0.8);
+  backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,0.6);
+  border-radius:24px;
+  padding:32px 28px;
+  transition:all 0.4s ease;
+  position:relative;
+  overflow:hidden;
+}
+.tea-card:hover {
+  transform:translateY(-6px);
+  box-shadow:0 20px 60px rgba(0,0,0,0.06);
+  background:rgba(255,255,255,0.92);
+}
+.tea-card::after {
+  content:'';
+  position:absolute;
+  top:0;
+  left:0;
+  right:0;
+  height:3px;
+}
+.tea-card:nth-child(1)::after { background:linear-gradient(90deg, #7a9a6a, #4a9e6e); }
+.tea-card:nth-child(2)::after { background:linear-gradient(90deg, #d4943a, #e8b84a); }
+.tea-card:nth-child(3)::after { background:linear-gradient(90deg, #6a8a7a, #4a7a6a); }
+.tea-card:nth-child(4)::after { background:linear-gradient(90deg, #4a8a6a, #2d6a4a); }
+.tea-card:nth-child(5)::after { background:linear-gradient(90deg, #c47060, #e89080); }
+.tea-card:nth-child(6)::after { background:linear-gradient(90deg, #8a7a6a, #b89a7a); }
+
+.tea-num {
+  font-family:'Noto Serif SC', serif;
+  font-size:0.75rem;
+  color:#8a7a6a;
+  letter-spacing:2px;
+  margin-bottom:8px;
+}
+.tea-name {
+  font-family:'Noto Serif SC', serif;
+  font-size:1.5rem;
+  font-weight:700;
+  color:#1a3a2a;
+  line-height:1.3;
+}
+.tea-emoji { font-size:1.8rem; margin-left:6px; }
+.tea-desc {
+  color:#6b5d4a;
+  font-size:0.85rem;
+  margin-top:6px;
+  border-left:2px solid rgba(45,138,94,0.25);
+  padding-left:12px;
+}
+.tea-meta {
+  display:inline-block;
+  margin-top:10px;
+  padding:3px 10px;
+  border-radius:50px;
+  font-size:0.75rem;
+  background:rgba(26,107,74,0.08);
+  color:#1a6b4a;
+}
+.tea-recipe {
+  margin-top:16px;
+  display:grid;
+  grid-template-columns:auto 1fr;
+  gap:4px 10px;
+  font-size:0.88rem;
+}
+.tea-recipe .label { color:#8a7a6a; }
+.tea-recipe .value { color:#3a2a1a; }
+.tea-note {
+  margin-top:14px;
+  padding:10px 14px;
+  border-radius:12px;
+  font-size:0.8rem;
+  line-height:1.6;
+}
+.tea-card:nth-child(1) .tea-note { background:rgba(74,158,110,0.06); color:#2a5a3a; border-left:3px solid #4a9e6e; }
+.tea-card:nth-child(2) .tea-note { background:rgba(232,184,74,0.08); color:#6a4a1a; border-left:3px solid #e8b84a; }
+.tea-card:nth-child(3) .tea-note { background:rgba(74,122,106,0.06); color:#2a4a3a; border-left:3px solid #4a7a6a; }
+.tea-card:nth-child(4) .tea-note { background:rgba(45,106,74,0.06); color:#1a4a2a; border-left:3px solid #2d6a4a; }
+.tea-card:nth-child(5) .tea-note { background:rgba(200,120,100,0.06); color:#5a2a1a; border-left:3px solid #c47060; }
+.tea-card:nth-child(6) .tea-note { background:rgba(138,122,106,0.06); color:#4a3a2a; border-left:3px solid #8a7a6a; }
+.tea-good {
+  margin-top:14px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+}
+.tea-good span {
+  padding:3px 10px;
+  border-radius:50px;
+  font-size:0.75rem;
+  background:rgba(45,138,94,0.06);
+  color:#1a6b4a;
+  border:1px solid rgba(45,138,94,0.12);
+}
+
+/* ===== DIET SECTION ===== */
+.diet-section {
+  background:linear-gradient(180deg, #e8e0d0 0%, #f5f0e8 100%);
+}
+.diet-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));
+  gap:28px;
+}
+.diet-card {
+  background:rgba(255,255,255,0.7);
+  backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,0.5);
+  border-radius:20px;
+  padding:28px;
+  transition:transform 0.3s ease;
+}
+.diet-card:hover { transform:translateY(-3px); }
+.diet-card h3 {
+  font-family:'Noto Serif SC', serif;
+  font-size:1.2rem;
+  color:#1a3a2a;
+  margin-bottom:14px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.diet-card.dos { border-top:3px solid #4a9e6e; }
+.diet-card.donts { border-top:3px solid #c47060; }
+.diet-card.rhythm { border-top:3px solid #e8b84a; }
+.diet-card ul { list-style:none; padding:0; }
+.diet-card li {
+  padding:6px 0;
+  font-size:0.9rem;
+  color:#4a3a2a;
+  display:flex;
+  align-items:flex-start;
+  gap:8px;
+  border-bottom:1px solid rgba(0,0,0,0.04);
+}
+.diet-card li:last-child { border-bottom:none; }
+.diet-card li .mark { flex-shrink:0; }
+
+/* ===== TIPS ===== */
+.tips-section {
+  background:#1a3a2a;
+  color:#e8ddd0;
+  padding:80px 24px;
+}
+.tips-section h2 { color:#f5f0e0; }
+.tips-section h2:after { background:linear-gradient(90deg, #eace9f, #d4943a); }
+.tips-section .section-sub { color:rgba(232,221,208,0.6); }
+.tips-grid {
+  max-width:1100px;
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+  gap:20px;
+}
+.tip-card {
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.06);
+  border-radius:16px;
+  padding:24px 22px;
+  transition:transform 0.3s ease, background 0.3s ease;
+}
+.tip-card:hover {
+  transform:translateY(-3px);
+  background:rgba(255,255,255,0.07);
+}
+.tip-card .num {
+  font-size:0.7rem;
+  color:rgba(234,206,159,0.6);
+  letter-spacing:2px;
+  margin-bottom:6px;
+}
+.tip-card h4 {
+  font-size:1.05rem;
+  color:#eace9f;
+  margin-bottom:8px;
+  font-weight:600;
+}
+.tip-card p {
+  font-size:0.85rem;
+  color:rgba(232,221,208,0.7);
+  line-height:1.7;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  background:#0f2a1e;
+  color:rgba(232,221,208,0.4);
+  text-align:center;
+  padding:40px 24px;
+  font-size:0.8rem;
+  letter-spacing:1px;
+}
+.footer strong { color:rgba(232,221,208,0.6); }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width:640px) {
+  .section { padding:56px 16px 72px; }
+  .tea-grid { grid-template-columns:1fr; }
+  .calendar-grid { grid-template-columns:1fr; }
+  .diet-grid { grid-template-columns:1fr; }
+  .tips-grid { grid-template-columns:1fr; }
+  .tea-card { padding:24px 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="top">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-floating"></div>
+  <div class="hero-floating"></div>
+  <div class="hero-floating"></div>
+  <div class="hero-content">
+    <div class="hero-badge">☀ 2026 · 甲辰 · 长夏 ☀</div>
+    <h1>三伏天<br><em>祛湿养生</em>全攻略</h1>
+    <div class="hero-sub">借天力 · 除寒湿 · 养阳气</div>
+    <p class="hero-desc">
+      7月15日入伏 — 8月23日出伏 · 40天加长版三伏<br>
+      一年中阳气最旺、排湿最猛的黄金40天
+    </p>
+    <a href="#calender" class="hero-scroll"></a>
+  </div>
+</section>
+
+<!-- ===== CALENDAR ===== -->
+<section class="calendar-section" id="calender">
+  <div class="section" style="padding-bottom:60px;">
+    <div class="section-header">
+      <div class="section-tag green">📅 三伏日历</div>
+      <h2>40天·三段式养生节奏</h2>
+      <p class="section-sub">初伏祛湿开路 · 中伏攻坚排寒 · 末伏清补收功</p>
+    </div>
+    <div class="calendar-grid">
+      <div class="calendar-card">
+        <div class="phase"><span class="icon">🌱</span>初伏</div>
+        <div class="date">7月15日 — 7月24日 · 10天</div>
+        <span class="keyword">🧂 健脾祛湿 · 固护阳气</span>
+        <p>三伏开局，以祛湿为主线重点打通脾的运化通道。饮食以四神汤、赤小豆薏米打基础，配合姜枣茶晨起升阳。不急攻，以温和开路为主。</p>
+      </div>
+      <div class="calendar-card">
+        <div class="phase"><span class="icon">🔥</span>中伏</div>
+        <div class="date">7月25日 — 8月13日 · 20天</div>
+        <span class="keyword">💪 冬病夏治 · 攻坚排寒</span>
+        <p>湿热最重、阳气最盛的20天——冬病夏治的核心攻坚期。可加大祛湿力度，冬瓜荷叶清热利湿、晒背泡脚双管齐下，最大限度祛除积年寒湿。</p>
+      </div>
+      <div class="calendar-card">
+        <div class="phase"><span class="icon">🍂</span>末伏</div>
+        <div class="date">8月14日 — 8月23日 · 10天</div>
+        <span class="keyword">⚖️ 余暑清解 · 收敛阳气</span>
+        <p>立秋已至，余热未消。饮食由清暑转向清补，减少寒凉瓜果，增银耳、百合等滋阴食材。将浮散的阳气收敛归元，平稳过渡到秋季。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TEA SECTION ===== -->
+<section class="tea-section" id="tea">
+  <div class="section">
+    <div class="section-header">
+      <div class="section-tag gold">🍵 六款茶饮</div>
+      <h2>三伏祛湿·日常茶饮方案</h2>
+      <p class="section-sub">覆盖不同体质和时段，全部药食同源，安全可日常饮用</p>
+    </div>
+    <div class="tea-grid">
+
+      <!-- TEA 1 -->
+      <div class="tea-card">
+        <div class="tea-num">🥇 基础祛湿 · 壹</div>
+        <div class="tea-name">赤小豆薏米陈皮饮 <span class="tea-emoji">🌾</span></div>
+        <div class="tea-desc">三伏祛湿第一方 · 利水渗湿不伤正</div>
+        <span class="tea-meta">👥 适合：大多数人群日常祛湿</span>
+        <div class="tea-recipe">
+          <span class="label">配方</span>
+          <span class="value">赤小豆15g · 炒薏米15g · 茯苓10g · 陈皮3g · 红枣3枚</span>
+          <span class="label">做法</span>
+          <span class="value">赤小豆提前泡2h，加水800ml煮25min</span>
+          <span class="label">饮法</span>
+          <span class="value">代茶饮，一周3-4次，午后饮用</span>
+        </div>
+        <div class="tea-note">⚠️ 薏米须炒至微黄减寒性；孕妇慎用；连续不超1周</div>
+        <div class="tea-good">
+          <span>舌苔白腻</span>
+          <span>体沉乏力</span>
+          <span>大便黏腻</span>
+        </div>
+      </div>
+
+      <!-- TEA 2 -->
+      <div class="tea-card">
+        <div class="tea-num">🥇 晨起升阳 · 贰</div>
+        <div class="tea-name">姜枣芪陈茶 <span class="tea-emoji">☀️</span></div>
+        <div class="tea-desc">春夏养阳王牌 · 晨起升发阳气驱寒湿</div>
+        <span class="tea-meta">👥 适合：空调房办公族 / 脾胃虚寒</span>
+        <div class="tea-recipe">
+          <span class="label">配方</span>
+          <span class="value">生姜3-4片（不去皮）· 红枣4枚（掰开）· 黄芪5g · 陈皮2g</span>
+          <span class="label">做法</span>
+          <span class="value">沸水冲泡焖10min 或 养生壶煮10min</span>
+          <span class="label">饮法</span>
+          <span class="value"><strong>晨起空腹至中午前</strong>，过午不饮</span>
+        </div>
+        <div class="tea-note">❌ 阴虚火旺（口干舌红）、湿热重（舌苔黄腻）者减姜量</div>
+        <div class="tea-good">
+          <span>怕冷手脚凉</span>
+          <span>空调寒气</span>
+          <span>晨起困重</span>
+        </div>
+      </div>
+
+      <!-- TEA 3 -->
+      <div class="tea-card">
+        <div class="tea-num">🥇 健脾化湿 · 叁</div>
+        <div class="tea-name">四神汤·精简版 <span class="tea-emoji">🏺</span></div>
+        <div class="tea-desc">经典不伤正 · 老中医公认的祛湿第一汤改茶饮</div>
+        <span class="tea-meta">👥 适合：脾胃虚弱型湿气重</span>
+        <div class="tea-recipe">
+          <span class="label">配方</span>
+          <span class="value">怀山药15g · 茯苓12g · 莲子15g · 芡实10g · 陈皮2g · 桂圆3颗</span>
+          <span class="label">做法</span>
+          <span class="value">加水1000ml煮30min，可反复煮2-3次</span>
+          <span class="label">饮法</span>
+          <span class="value">全天代茶饮，<strong>不寒不燥老少皆宜</strong></span>
+        </div>
+        <div class="tea-note">💡 薏米伤胃？改四神汤！性平温和，脾虚也能长期喝；便秘者减芡实</div>
+        <div class="tea-good">
+          <span>吃凉拉肚子</span>
+          <span>饭后腹胀</span>
+          <span>大便不成形</span>
+        </div>
+      </div>
+
+      <!-- TEA 4 -->
+      <div class="tea-card">
+        <div class="tea-num">🥈 清热利湿 · 肆</div>
+        <div class="tea-name">冬瓜荷叶扁豆饮 <span class="tea-emoji">🍈</span></div>
+        <div class="tea-desc">湿热体质专用 · 中伏湿热最重时主力</div>
+        <span class="tea-meta">👥 适合：湿热重 / 脸上长痘 / 心烦口渴</span>
+        <div class="tea-recipe">
+          <span class="label">配方</span>
+          <span class="value">冬瓜皮20g（或带皮冬瓜50g）· 干荷叶5g · 炒白扁豆15g · 绿豆15g · 生姜2片</span>
+          <span class="label">做法</span>
+          <span class="value">扁豆提前泡1h，所有材料加水1200ml煮30min</span>
+          <span class="label">饮法</span>
+          <span class="value">下午至傍晚饮用，<strong>每周2-3次</strong></span>
+        </div>
+        <div class="tea-note">⚠️ 冬瓜+姜片中和寒性；体质虚寒者减量；荷叶升清降浊的关键搭档</div>
+        <div class="tea-good">
+          <span>舌苔黄腻</span>
+          <span>长痘湿疹</span>
+          <span>小便黄</span>
+        </div>
+      </div>
+
+      <!-- TEA 5 -->
+      <div class="tea-card">
+        <div class="tea-num">🥈 疏肝和湿 · 伍</div>
+        <div class="tea-name">陈皮玫瑰佛手饮 <span class="tea-emoji">🌹</span></div>
+        <div class="tea-desc">压力型湿气 · 肝郁克脾越忙越湿的人必备</div>
+        <span class="tea-meta">👥 适合：压力大 / 肝郁体质 / 情绪烦躁</span>
+        <div class="tea-recipe">
+          <span class="label">配方</span>
+          <span class="value">玫瑰花5朵 · 陈皮3g · 佛手3g · 茯苓8g · 薄荷2g</span>
+          <span class="label">做法</span>
+          <span class="value">沸水冲泡，<strong>盖盖焖8min</strong>（防精油挥发）</span>
+          <span class="label">饮法</span>
+          <span class="value">午后疲乏烦躁时或情绪不佳时饮用</span>
+        </div>
+        <div class="tea-note">💡 打通"肝→脾"气滞通路——越累越湿、越烦躁越重的体质证型</div>
+        <div class="tea-good">
+          <span>胸胁胀痛</span>
+          <span>口干口苦</span>
+          <span>经前烦躁</span>
+        </div>
+      </div>
+
+      <!-- TEA 6 -->
+      <div class="tea-card">
+        <div class="tea-num">🥈 益气祛湿 · 陆</div>
+        <div class="tea-name">黄芪五指毛桃茯苓饮 <span class="tea-emoji">🌿</span></div>
+        <div class="tea-desc">气虚型湿重 · 先补气气行则湿自化</div>
+        <span class="tea-meta">👥 适合：气虚湿重 / 越祛湿越累</span>
+        <div class="tea-recipe">
+          <span class="label">配方</span>
+          <span class="value">黄芪8g · 五指毛桃10g · 茯苓10g · 炒白术6g · 红枣3枚</span>
+          <span class="label">做法</span>
+          <span class="value">加水1000ml煮20min，代茶慢饮</span>
+          <span class="label">饮法</span>
+          <span class="value">上午至中午饮用，晚上不喝</span>
+        </div>
+        <div class="tea-note">⚠️ 感冒发烧时停用；高血压者黄芪减半；五指毛桃益气不助火</div>
+        <div class="tea-good">
+          <span>肉松</span>
+          <span>爱出汗</span>
+          <span>舌边齿痕</span>
+          <span>下午困</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== DIET SECTION ===== -->
+<section class="diet-section" id="diet">
+  <div class="section" style="padding-bottom:60px;">
+    <div class="section-header">
+      <div class="section-tag teal">🥢 饮食指南</div>
+      <h2>三伏30天·饮食节奏</h2>
+      <p class="section-sub">吃对食物，喝对饮品，轻松度夏</p>
+    </div>
+    <div class="diet-grid">
+      <div class="diet-card dos">
+        <h3>🟢 宜吃 · 健脾祛湿食材</h3>
+        <ul>
+          <li><span class="mark">🌾</span><strong>谷物杂粮</strong>：炒薏米、赤小豆、白扁豆、芡实、小米、糙米</li>
+          <li><span class="mark">🥬</span><strong>蔬菜</strong>：冬瓜、山药、莲藕、苦瓜、丝瓜、茭白（清炒煲汤）</li>
+          <li><span class="mark">🍲</span><strong>汤品</strong>：鸭肉（清热不燥）、四神猪肚汤、鲫鱼豆腐汤</li>
+          <li><span class="mark">🧂</span><strong>调味</strong>：生姜、陈皮、紫苏、砂仁（烧菜泡茶皆可）</li>
+          <li><span class="mark">🍉</span><strong>水果</strong>：西瓜（适量）、杨梅、柠檬（上午吃，不冰镇）</li>
+        </ul>
+      </div>
+      <div class="diet-card donts">
+        <h3>🔴 少吃 / 不吃</h3>
+        <ul>
+          <li><span class="mark">🚫</span><strong>冰饮冰食</strong>：冰淇淋、冰可乐、冰西瓜 → 最伤脾阳</li>
+          <li><span class="mark">🚫</span><strong>肥甘厚腻</strong>：油炸、肥肉、奶油蛋糕 → 生湿生痰</li>
+          <li><span class="mark">🚫</span><strong>寒凉生冷</strong>：刺身、凉拌菜过量、火龙果等凉性水果</li>
+        </ul>
+      </div>
+      <div class="diet-card rhythm">
+        <h3>📋 初·中·末分段食谱</h3>
+        <ul>
+          <li><span class="mark">🌱</span><strong>初伏（以祛为主）</strong><br>早·姜枣茶+小米山药粥 / 午·冬瓜薏米瘦肉汤 / 晚·四神汤+时蔬</li>
+          <li><span class="mark">🔥</span><strong>中伏（祛湿+清补）</strong><br>早·黄芪茯苓茶+杂粮粥 / 午·鸭肉扁豆汤 / 午后·陈皮玫瑰饮 / 晚·丝瓜蛋汤</li>
+          <li><span class="mark">🍂</span><strong>末伏（清补收功）</strong><br>早·减量姜枣茶+莲子百合粥 / 午·山药排骨汤+炒藕片 / 晚·五指毛桃茯苓汤</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TIPS ===== -->
+<section class="tips-section" id="tips">
+  <div class="section" style="padding-bottom:40px;">
+    <div class="section-header">
+      <div class="section-tag gold" style="background:rgba(234,206,159,0.10); color:#eace9f; border-color:rgba(234,206,159,0.20);">⭐ 生活锦囊</div>
+      <h2>三伏养生·生活小贴士</h2>
+      <p class="section-sub">事半功倍的伏天好习惯</p>
+    </div>
+    <div class="tips-grid">
+      <div class="tip-card">
+        <div class="num">01</div>
+        <h4>☀ 上午晒背</h4>
+        <p>9-11点晒背15-20分钟——补阳气祛寒湿最好的免费方法，督脉一通全身暖。</p>
+      </div>
+      <div class="tip-card">
+        <div class="num">02</div>
+        <h4>🦶 艾草泡脚</h4>
+        <p>40℃热水 + 艾叶10g + 生姜5片，每晚15分钟，微微出汗即可。</p>
+      </div>
+      <div class="tip-card">
+        <div class="num">03</div>
+        <h4>💧 运动微汗</h4>
+        <p>三伏运动以"微汗"为度——大汗反伤阳气。快走、八段锦、太极最佳。</p>
+      </div>
+      <div class="tip-card">
+        <div class="num">04</div>
+        <h4>❄️ 空调26℃</h4>
+        <p>不可直吹，睡觉盖好肚子和膝盖。护住神阙穴（肚脐）等于护住一身阳气。</p>
+      </div>
+      <div class="tip-card">
+        <div class="num">05</div>
+        <h4>😴 午间小憩</h4>
+        <p>11-13点闭目养神20分钟——心经当令，养心就是养脾，心静自然凉。</p>
+      </div>
+      <div class="tip-card">
+        <div class="num">06</div>
+        <h4>🧘 少思少怒</h4>
+        <p>夏季火旺，情绪波动伤肝伤脾。深呼吸、听轻音乐、与三五好友慢聊。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <p>🪷 照德堂 · 三伏养生指南 2026</p>
+  <p style="margin-top:8px;">天时地利人和 · 顺时养生 · 借天力补人力</p>
+</footer>
+
+</body>
+</html>
