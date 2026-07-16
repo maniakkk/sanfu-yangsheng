@@ -244,6 +244,83 @@ body {
   line-height:1.7;
 }
 
+/* ===== FLOATING AUDIO PLAYER ===== */
+.audio-float {
+  position:fixed;
+  bottom:28px;
+  right:28px;
+  z-index:999;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.audio-toggle {
+  width:48px;
+  height:48px;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,0.25);
+  background:rgba(15,42,30,0.85);
+  backdrop-filter:blur(12px);
+  color:#eace9f;
+  font-size:20px;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:all 0.3s ease;
+  box-shadow:0 4px 20px rgba(0,0,0,0.15);
+  position:relative;
+}
+.audio-toggle:hover {
+  transform:scale(1.08);
+  background:rgba(15,42,30,0.95);
+  box-shadow:0 6px 28px rgba(0,0,0,0.22);
+}
+.audio-toggle .note-icon { line-height:1; }
+.audio-toggle .pulse-ring {
+  position:absolute;
+  inset:-4px;
+  border-radius:50%;
+  border:2px solid rgba(234,206,159,0.3);
+  animation:pulseRing 2.5s ease-in-out infinite;
+  pointer-events:none;
+}
+.audio-toggle.playing .pulse-ring {
+  border-color:rgba(234,206,159,0.5);
+}
+@keyframes pulseRing {
+  0%,100% { transform:scale(1); opacity:0.4; }
+  50% { transform:scale(1.12); opacity:0.15; }
+}
+.audio-label {
+  background:rgba(15,42,30,0.8);
+  backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:20px;
+  padding:7px 16px;
+  color:rgba(234,206,159,0.7);
+  font-size:12px;
+  letter-spacing:1px;
+  white-space:nowrap;
+  display:none;
+  align-items:center;
+  gap:8px;
+  transition:all 0.3s ease;
+}
+.audio-label.show { display:flex; }
+.audio-label .status-dot {
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:#4a9e6e;
+  animation:dotPulse 1.5s ease-in-out infinite;
+}
+.audio-label.paused .status-dot { background:#8a7a6a; animation:none; }
+@keyframes dotPulse {
+  0%,100% { opacity:1; }
+  50% { opacity:0.3; }
+}
+
 /* ===== TEA SECTION ===== */
 .tea-section {
   background:linear-gradient(180deg, #f0e8d8 0%, #e8e0d0 50%, #f0e8d8 100%);
@@ -757,6 +834,93 @@ body {
   <p>🪷 照德堂 · 三伏养生指南 2026</p>
   <p style="margin-top:8px;">天时地利人和 · 顺时养生 · 借天力补人力</p>
 </footer>
+
+<!-- ===== FLOATING AUDIO PLAYER ===== -->
+<audio id="bgMusic" loop preload="auto">
+  <source src="yuzhou-changwan.mp3" type="audio/mpeg">
+</audio>
+
+<div class="audio-float" id="audioFloat">
+  <div class="audio-label" id="audioLabel">
+    <span class="status-dot" id="statusDot"></span>
+    <span id="audioText">古筝 · 渔舟唱晚</span>
+  </div>
+  <button class="audio-toggle" id="audioToggle" onclick="toggleAudio()">
+    <span class="pulse-ring"></span>
+    <span class="note-icon">🎵</span>
+  </button>
+</div>
+
+<script>
+(function initAudio() {
+  const audio = document.getElementById('bgMusic');
+  const toggle = document.getElementById('audioToggle');
+  const label = document.getElementById('audioLabel');
+  const dot = document.getElementById('statusDot');
+  const text = document.getElementById('audioText');
+
+  // Show label on first user interaction
+  let labelTimeout;
+  function showLabel(msg, playing) {
+    label.classList.add('show');
+    text.textContent = msg;
+    if (playing) { label.classList.remove('paused'); dot.style.animation = ''; }
+    else { label.classList.add('paused'); }
+    clearTimeout(labelTimeout);
+    labelTimeout = setTimeout(() => label.classList.remove('show'), 3000);
+  }
+
+  window.toggleAudio = function() {
+    if (audio.paused) {
+      audio.play().then(() => {
+        toggle.classList.add('playing');
+        showLabel('🎶 古筝 · 渔舟唱晚', true);
+      }).catch(e => {
+        showLabel('⚠️ 点击页面任意处播放音乐', false);
+      });
+    } else {
+      audio.pause();
+      toggle.classList.remove('playing');
+      showLabel('⏸ 已暂停', false);
+    }
+  };
+
+  // First interaction: start playing (browser autoplay policy)
+  const firstInteraction = function() {
+    audio.play().then(() => {
+      toggle.classList.add('playing');
+      showLabel('🎶 古筝 · 渔舟唱晚', true);
+    }).catch(() => {});
+    document.removeEventListener('click', firstInteraction);
+    document.removeEventListener('touchstart', firstInteraction);
+    document.removeEventListener('scroll', firstInteraction);
+  };
+  document.addEventListener('click', firstInteraction);
+  document.addEventListener('touchstart', firstInteraction);
+  document.addEventListener('scroll', firstInteraction);
+
+  // Hover on button shows label
+  toggle.addEventListener('mouseenter', () => {
+    label.classList.add('show');
+    if (!audio.paused) {
+      text.textContent = '🎶 古筝 · 渔舟唱晚';
+      label.classList.remove('paused');
+    } else {
+      text.textContent = '▶ 点击播放背景音乐';
+      label.classList.add('paused');
+    }
+  });
+  toggle.addEventListener('mouseleave', () => {
+    clearTimeout(labelTimeout);
+    labelTimeout = setTimeout(() => label.classList.remove('show'), 800);
+  });
+
+  // Loop end notification
+  audio.addEventListener('ended', () => {
+    showLabel('🔄 重新播放中', true);
+  });
+})();
+</script>
 
 </body>
 </html>
