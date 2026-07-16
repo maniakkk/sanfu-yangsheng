@@ -1002,7 +1002,7 @@ body {
 <!-- ===== SHARE OVERLAY ===== -->
 <div class="share-overlay" id="shareOverlay" onclick="closeShareOverlay(event)">
   <div class="share-card-wrap" id="shareCardWrap" onclick="event.stopPropagation()">
-    <canvas id="shareCanvas" width="600" height="1050" style="display:none"></canvas>
+    <canvas id="shareCanvas" width="600" height="1150" style="display:none"></canvas>
     <a href="https://sanfu-yangsheng.vercel.app" target="_blank" rel="noopener" id="shareLinkWrap" style="display:block;position:relative">
       <img id="shareResultImg" alt="长按保存分享图，点击打开完整攻略" style="display:block;width:100%;cursor:pointer">
       <span class="click-hint">👆 点击打开完整攻略</span>
@@ -1171,7 +1171,7 @@ function generateShareCard() {
   var overlay = document.getElementById('shareOverlay');
   var canvas = document.getElementById('shareCanvas');
   var ctx = canvas.getContext('2d');
-  var W = 600, H = 1050;
+  var W = 600, H = 1150;
 
   // Clear
   ctx.clearRect(0, 0, W, H);
@@ -1233,7 +1233,7 @@ function generateShareCard() {
 
   // === Content area ===
   ctx.fillStyle = '#f5f0e8';
-  ctx.fillRect(0, 320, W, H-320);
+  ctx.fillRect(0, 320, W, H-320);  // content area
 
   // Tea recipes section
   var teas = [
@@ -1359,7 +1359,7 @@ function generateShareCard() {
   ctx.fillStyle = '#a09080';
   ctx.font = '13px sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText('照德堂 · 天时地利人和 · 顺时养生', 300, 1030);
+  ctx.fillText('照德堂 · 天时地利人和 · 顺时养生', 300, 1125);
 
   // Convert to image
   var dataUrl = canvas.toDataURL('image/png');
