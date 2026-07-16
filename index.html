@@ -624,6 +624,24 @@ body {
   width:100%;
   height:auto;
 }
+.share-card-wrap .click-hint {
+  position:absolute;
+  bottom:12px;
+  left:50%;
+  transform:translateX(-50%);
+  background:rgba(0,0,0,0.55);
+  backdrop-filter:blur(8px);
+  color:#fff;
+  font-size:13px;
+  padding:6px 16px;
+  border-radius:20px;
+  white-space:nowrap;
+  pointer-events:none;
+  opacity:0;
+  transition:opacity 0.3s;
+}
+.share-card-wrap a:hover .click-hint { opacity:1; }
+.share-card-wrap a:active .click-hint { opacity:0.8; }
 .share-card-actions {
   padding:16px 20px 20px;
   background:#fff;
@@ -985,9 +1003,12 @@ body {
 <div class="share-overlay" id="shareOverlay" onclick="closeShareOverlay(event)">
   <div class="share-card-wrap" id="shareCardWrap" onclick="event.stopPropagation()">
     <canvas id="shareCanvas" width="600" height="1050" style="display:none"></canvas>
-    <img id="shareResultImg" alt="长按保存分享图">
+    <a href="https://sanfu-yangsheng.vercel.app" target="_blank" rel="noopener" id="shareLinkWrap" style="display:block;position:relative">
+      <img id="shareResultImg" alt="长按保存分享图，点击打开完整攻略" style="display:block;width:100%;cursor:pointer">
+      <span class="click-hint">👆 点击打开完整攻略</span>
+    </a>
     <div class="share-card-actions">
-      <div class="tip">💡 长按上方图片 → 保存到相册 → 发朋友圈</div>
+      <div class="tip">💡 <strong>点击图片</strong>打开攻略 · 长按保存到相册发朋友圈</div>
       <button class="close-btn" onclick="closeShareOverlay()">关 闭</button>
     </div>
   </div>
